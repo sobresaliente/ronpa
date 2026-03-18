@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --dr-pink: #ff2d6b;
+  --dr-pink-light: #ff6fa3;
+  --dr-black: #0f0f0f;
+  --dr-white: #f5f5f0;
+  --dr-gray: #1e1e1e;
+  --dr-red: #e63946;
+  --dr-yellow: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--dr-black);
+  color: var(--dr-white);
+  font-family: 'Rajdhani', sans-serif;
+  overflow: hidden;
+  height: 100dvh;
+}
+
+#root {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Crosshatch background pattern */
+.crosshatch {
+  background-color: var(--dr-black);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 45, 107, 0.04) 0px,
+      rgba(255, 45, 107, 0.04) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 45, 107, 0.04) 0px,
+      rgba(255, 45, 107, 0.04) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+}
+
+/* Monokuma speech bubble */
+.speech-bubble {
+  background: var(--dr-white);
+  color: var(--dr-black);
+  border: 3px solid var(--dr-black);
+  border-radius: 4px;
+  transform: rotate(-0.5deg);
+  box-shadow: 4px 4px 0px var(--dr-black);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  position: relative;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 20px;
+  border: 8px solid transparent;
+  border-top-color: var(--dr-black);
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 22px;
+  border: 6px solid transparent;
+  border-top-color: var(--dr-white);
+}
+
+/* User bubble */
+.user-bubble {
+  background: rgba(255, 45, 107, 0.15);
+  border: 2px solid var(--dr-pink);
+  border-radius: 4px;
+  color: var(--dr-white);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  transform: rotate(0.3deg);
+}
+
+/* Heading font */
+.font-dr {
+  font-family: 'Russo One', sans-serif;
+}
+
+/* Pulsing mic animation */
+@keyframes pulse-mic {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 45, 107, 0.5); }
+  50% { box-shadow: 0 0 0 16px rgba(255, 45, 107, 0); }
+}
+
+.mic-pulse {
+  animation: pulse-mic 1.2s ease-in-out infinite;
+}
+
+/* Monokuma idle bob */
+@keyframes bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.avatar-bob {
+  animation: bob 2.5s ease-in-out infinite;
+}
+
+/* Incoming call ring */
+@keyframes ring-shadow {
+  0% { box-shadow: 0 0 0 0 rgba(255, 45, 107, 0.6), 0 0 0 0 rgba(255, 45, 107, 0.3); }
+  100% { box-shadow: 0 0 0 20px rgba(255, 45, 107, 0), 0 0 0 40px rgba(255, 45, 107, 0); }
+}
+
+.answer-ring {
+  animation: ring-shadow 1.5s ease-out infinite;
+}
+
+/* Typewriter cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--dr-black);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.7s step-end infinite;
+}
+
+/* DR panel border */
+.dr-panel {
+  border: 3px solid var(--dr-pink);
+  box-shadow: 0 0 12px rgba(255, 45, 107, 0.3), inset 0 0 12px rgba(255, 45, 107, 0.05);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dr-black); }
+::-webkit-scrollbar-thumb { background: var(--dr-pink); border-radius: 3px; }
